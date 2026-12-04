@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+.env
+
+# dataset (download separately - see data/README.md)
+data/raw/*
+data/demo/
+!data/raw/.gitkeep
+
+# large model files (remove these lines if you want to commit the trained models)
+models/*.keras
+models/*.joblib

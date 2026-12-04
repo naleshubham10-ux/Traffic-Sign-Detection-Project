@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Sign Detection | PRAICP-1002</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Traffic Sign Detection</h1>
+    <p>DataMites AI Capstone PRAICP-1002 &middot; Keshav Waghmode, Sandip University, Nashik</p>
+  </header>
+
+  <main>
+    <section class="card">
+      {% if model_name %}
+        <p class="meta">Model: <strong>{{ model_name }}</strong> &middot; {{ n_classes }} sign classes</p>
+      {% endif %}
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Predict sign</button>
+      </form>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    </section>
+
+    {% if results %}
+    <section class="card result">
+      <img src="data:image/png;base64,{{ image }}" alt="uploaded sign">
+      <div>
+        <h2>{{ results[0][0] }}</h2>
+        <p class="conf">Confidence {{ '%.1f' % (results[0][1] * 100) }}%</p>
+        <h3>Top predictions</h3>
+        {% for label, prob in results %}
+          <div class="bar-row">
+            <span class="label">{{ label }}</span>
+            <div class="bar"><div class="fill" style="width: {{ (prob * 100)|round(1) }}%"></div></div>
+            <span class="pct">{{ '%.1f' % (prob * 100) }}%</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
